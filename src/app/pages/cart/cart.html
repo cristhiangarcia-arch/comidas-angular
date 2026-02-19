@@ -1,0 +1,66 @@
+<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h1 class="fw-bold mb-1">Carrito de la compra</h1>
+      <div class="text-muted small">Gestiona cantidades y revisa el total</div>
+    </div>
+
+    <a class="btn btn-outline-secondary" routerLink="/comidas">Volver</a>
+  </div>
+
+  @if (items.length === 0) {
+    <div class="alert alert-secondary d-flex justify-content-between align-items-center" role="alert">
+      <span>No hay productos en la cesta</span>
+      <a class="btn btn-sm btn-dark" routerLink="/comidas">Ir a comidas</a>
+    </div>
+  } @else {
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          @for (i of items; track i.comida._id) {
+            <li class="list-group-item py-3">
+              <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+                <div>
+                  <div class="fw-semibold mb-2">{{ i.comida.name }}</div>
+
+                  <div class="d-flex flex-wrap gap-2 small">
+                    <span class="badge text-bg-primary">Precio: {{ i.comida.price }} €</span>
+                    <span class="badge text-bg-secondary">Cantidad: {{ i.qty }}</span>
+                    <span class="badge text-bg-success">
+                      Subtotal: {{ (i.comida.price * i.qty) }} €
+                    </span>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                  <div class="btn-group" role="group" aria-label="Cantidad">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" (click)="dec(i.comida._id)">
+                      -
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" type="button" (click)="inc(i.comida._id)">
+                      +
+                    </button>
+                  </div>
+
+                  <button class="btn btn-outline-danger btn-sm" type="button" (click)="remove(i.comida._id)">
+                    Quitar
+                  </button>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-4">
+      <div class="fs-5 fw-semibold">
+        Total: <span class="text-success">{{ total }} €</span>
+      </div>
+
+      <button class="btn btn-outline-danger" type="button" (click)="clear()">
+        Vaciar carrito
+      </button>
+    </div>
+  }
+</div>
